@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Guirra DataTech</title>
+      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: 'Roboto', sans-serif;
+        }
+
+        @layer utilities {
+          .fade-in-up {
+            animation: fadeInUp 1.5s ease forwards;
+          }
+          .fade-in-down {
+            animation: fadeInDown 2s ease-out;
+          }
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(40px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          @keyframes fadeInDown {
+            from {
+              opacity: 0;
+              transform: translateY(-40px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        }
+      </style>
+    </head>
+
+    <body class="bg-[#000000] text-[#f5f5f5] overflow-x-hidden leading-relaxed">
+
+        <header class="relative h-screen flex justify-center items-center bg-[linear-gradient(to_bottom,_white_0%,_white_30%,_gray-200_100%)] overflow-hidden">
+        <!--<header class="relative h-screen flex justify-center items-center bg-gradient-to-b from-white via-white to-[#ffffff00]">-->
+
+            <canvas id="mathCanvas" class="absolute top-0 left-0 w-full h-full z-0"></canvas>
+            <div class="text-center fade-in-down z-10">
+                <!--<img src="logo_gd_branco_V2.png" alt="Guirra Logo" class="w-26 mx-auto">-->
+                <img src="logo_gd.png" alt="Guirra Logo" class="w-[48rem] h-auto mx-auto">
+                <h3 class="text-3xl font-orbitron text-center text-[#c6ff00] my-8">Onde dados viram direção</h3>
+            </div>
+        </header>
+
+        <!-- Seções de Anúncios -->
+        <section class="max-w-6xl mx-auto px-4 py-24 fade-in-up">
+            <div class="flex gap-10 justify-center">
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 min-w-[calc(33%-1rem)] gap-4 hover:scale-105 transition-transform duration-300 bg-gradient-to-r from-[#0f0f0fcc] to-transparent">
+                    <h3 class="text-xl font-orbitron text-center text-[#c6ff00] mb-6">De planilhas ao poder dos dados</h3>
+                    <p>Deixa de ter horas tentando entender relatórios confusos. Criação de dashboards inteligentes para tomar decisão certa, no tempo certo.</p>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 min-w-[calc(33%-1rem)] gap-4 hover:scale-105 transition-transform duration-300 bg-gradient-to-r from-[#0f0f0fcc] to-transparent">
+                    <h3 class="text-xl font-orbitron text-center text-[#c6ff00] mb-6">Uma startup, uma história real</h3>
+                    <p>Adeus a processos estavam travados. Desenvolvimento de sistema web personalizado verificando a eficiência.</p>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 min-w-[calc(33%-1rem)] gap-4 hover:scale-105 transition-transform duration-300 bg-gradient-to-r from-[#0f0f0fcc] to-transparent">
+                    <h3 class="text-xl font-orbitron text-center text-[#c6ff00] mb-6">Do papel ao clique</h3>
+                    <p>Não deixe informações importantes só no papel. Construção de Apps web para acompanhar tudo no desktop, celular, em tempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seções de Serviços -->
+        <section class="max-w-6xl mx-auto px-4 py-48 fade-in-up">
+            <h2 class="text-4xl font-orbitron text-center text-[#c6ff00] mb-12">Nossas Atividades</h2> <!-- cor antiga: #c6ff00 -->
+            <div class="flex flex-wrap gap-8 justify-between">
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">🔍</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Monitoramento de Dados</h3>
+                        <p>Soluções inteligentes para acompanhar, organizar e interpretar o fluxo de dados em tempo real.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">📊</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Visualização Interativa</h3>
+                        <p>Transformamos dados em painéis visuais que facilitam decisões rápidas e estratégicas.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">🖥️</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Desenvolvimento de Aplicativos Web</h3>
+                        <p>Criação de sistemas e páginas personalizadas para automatizar processos e otimizar fluxos de trabalho.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">⚙️</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Automação de Processos</h3>
+                        <p>Reduza tarefas repetitivas com soluções automatizadas que aumentam a produtividade e reduzem erros.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">🌐</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Criação de Sites e Desenvolvimento de Marca</h3>
+                        <p>Construção de sites modernos e identidade visual para lançar ou fortalecer sua presença digital.</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex flex-1 min-w-[calc(50%-1rem)] gap-4 hover:scale-105 transition-transform duration-300">
+                    <div class="text-3xl text-[#c6ff00]">✅</div>
+                    <div>
+                        <h3 class="font-orbitron text-lg mb-2">Otimização de Tarefas</h3>
+                        <p>Melhore a eficiência do seu dia a dia com automações simples, planilhas inteligentes e integração de ferramentas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção Serviços Realizados -->
+        <section class="h-screen px-2 py-20">
+          <h2 class="text-4xl font-orbitron text-center text-[#c6ff00] mb-12">Serviços Realizados</h2>
+
+          <!-- Carrossel Container -->
+          <div class="relative overflow-hidden">
+            <!-- Slides -->
+            <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+              
+              <!-- Slide 1 -->
+              <div class="min-w-full relative">
+                <img src="servico1.png" alt="Serviço 1" class="w-full h-96 object-cover opacity-80">
+                <div class="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-[#0f0f0fcc] to-transparent p-8">
+                  <div class="max-w-md text-right pr-6">
+                    <h3 class="text-2xl font-orbitron text-[#c6ff00] mb-4">Implantação de Dashboards</h3>
+                    <p class="text-white">Construção de dashboards modernos e interativos para análise de dados.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="min-w-full relative">
+                <img src="servico2.png" alt="Serviço 2" class="w-full h-96 object-cover opacity-80">
+                <div class="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-[#0f0f0fcc] to-transparent p-8">
+                  <div class="max-w-md text-right pr-6">
+                    <h3 class="text-2xl font-orbitron text-[#c6ff00] mb-4">Sistemas de Relatórios</h3>
+                    <p class="text-white">Automatização de relatórios para acompanhamento de KPIs.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 (exemplo extra) -->
+              <div class="min-w-full relative">
+                <img src="servico3.png" alt="Serviço 3" class="w-full h-96 object-cover opacity-80">
+                <div class="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-[#0f0f0fcc] to-transparent p-8">
+                  <div class="max-w-md text-right pr-6">
+                    <h3 class="text-2xl font-orbitron text-[#c6ff00] mb-4">Integração de Sistemas</h3>
+                    <p class="text-white">Conectando diferentes fontes de dados em um só ambiente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões -->
+            <button id="prev" class="absolute left-4 top-1/2 -translate-y-1/2 bg-[#0f0f0f99] text-[#c6ff00] p-3 rounded-full hover:bg-[#0f0f0fcc]">❮</button>
+            <button id="next" class="absolute right-4 top-1/2 -translate-y-1/2 bg-[#0f0f0f99] text-[#c6ff00] p-3 rounded-full hover:bg-[#0f0f0fcc]">❯</button>
+          </div>
+        </section>
+
+
+        <!-- Sessão Missão -->
+        <section class="max-w-6xl mx-auto px-4 py-48 fade-in-up">
+            <h2 class="text-3xl font-orbitron text-center text-[#c6ff00] mb-10">Conectando Inovação com Decisão</h2>
+            <p class="max-w-6xl mx-auto text-center text-[#ccc] text-lg">
+                A Guirra DataTech existe para transformar dados em direção. Nossa missão é desenvolver soluções inteligentes, visualmente acessíveis e orientadas para a tomada de decisão, unindo tecnologia e simplicidade em cada projeto. Acreditamos que dados devem trabalhar a favor das pessoas, e não o contrário — por isso criamos sistemas, dashboards e automações que descomplicam processos, economizam tempo e ampliam resultados. Mais do que entregar tecnologia, entregamos clareza. Nosso compromisso é guiar empresas e profissionais com ferramentas práticas, intuitivas e conectadas ao que realmente importa.
+            </p>
+        </section>
+
+        <!-- Sessão Missão -->
+        <section class="bg-[#131313] px-10 py-48 fade-in-up">
+            <h2 class="text-3xl font-orbitron text-center text-[#c6ff00] mb-12">Contato</h2>
+
+            <div class="flex flex-wrap gap-12 justify-between px-10">
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/5599999999999?text=Olá,%2C+Guirra+DataTech%21+%F0%9F%8C%90+Gostaria+de+saber+mais+sobre+seus+projetos+ou+como+pode+nos+ajudar%3F" 
+                    target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[calc(25%-1rem)]">
+                    <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex gap-4 items-center hover:scale-105 transition-transform duration-300 to-transparent">
+                        <div class="text-[#c6ff00]">
+                            <svg fill="#FFFFFF" width="32" height="32" viewBox="-2 -2 24 24" xmlns="http://www.w3.org/2000/svg" class="jam jam-whatsapp">
+                                <path d='M9.516.012C4.206.262.017 4.652.033 9.929a9.798 9.798 0 0 0 1.085 4.465L.06 19.495a.387.387 0 0 0 .47.453l5.034-1.184a9.981 9.981 0 0 0 4.284 1.032c5.427.083 9.951-4.195 10.12-9.58C20.15 4.441 15.351-.265 9.516.011zm6.007 15.367a7.784 7.784 0 0 1-5.52 2.27 7.77 7.77 0 0 1-3.474-.808l-.701-.347-3.087.726.65-3.131-.346-.672A7.62 7.62 0 0 1 2.197 9.9c0-2.07.812-4.017 2.286-5.48a7.85 7.85 0 0 1 5.52-2.271c2.086 0 4.046.806 5.52 2.27a7.672 7.672 0 0 1 2.287 5.48c0 2.052-.825 4.03-2.287 5.481z'/>
+                                <path d='M14.842 12.045l-1.931-.55a.723.723 0 0 0-.713.186l-.472.478a.707.707 0 0 1-.765.16c-.913-.367-2.835-2.063-3.326-2.912a.694.694 0 0 1 .056-.774l.412-.53a.71.71 0 0 0 .089-.726L7.38 5.553a.723.723 0 0 0-1.125-.256c-.539.453-1.179 1.14-1.256 1.903-.137 1.343.443 3.036 2.637 5.07 2.535 2.349 4.566 2.66 5.887 2.341.75-.18 1.35-.903 1.727-1.494a.713.713 0 0 0-.408-1.072z'/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-orbitron text-lg text-white">WhatsApp</h3>
+                            <p class="text-sm text-gray-400">Clique para conversar</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/fernandoguirra/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[calc(25%-1rem)]">
+                    <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex gap-4 items-center hover:scale-105 transition-transform duration-300 to-transparent">
+                        <div class="text-[#c6ff00]">
+                            <svg fill="#FFFFFF" width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" data-name="Layer 1">
+                                <path d="M20.47,2H3.53A1.45,1.45,0,0,0,2.06,3.43V20.57A1.45,1.45,0,0,0,3.53,22H20.47a1.45,1.45,0,0,0,1.47-1.43V3.43A1.45,1.45,0,0,0,20.47,2ZM8.09,18.74h-3v-9h3ZM6.59,8.48h0a1.56,1.56,0,1,1,0-3.12,1.57,1.57,0,1,1,0,3.12ZM18.91,18.74h-3V13.91c0-1.21-.43-2-1.52-2A1.65,1.65,0,0,0,12.85,13a2,2,0,0,0-.1.73v5h-3s0-8.18,0-9h3V11A3,3,0,0,1,15.46,9.5c2,0,3.45,1.29,3.45,4.06Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-orbitron text-lg text-white">LinkedIn</h3>
+                            <p class="text-sm text-gray-400">Conecte-se comigo</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- E-mail -->
+                <a href="mailto:guirradatatec@gmail.com" class="flex-1 min-w-[calc(25%-1rem)]">
+                    <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-6 flex gap-4 items-center hover:scale-105 transition-transform duration-300">
+                        <div class="text-[#c6ff00]">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm3.519 0L12 11.671 18.481 6H5.52zM20 7.329l-7.341 6.424a1 1 0 0 1-1.318 0L4 7.329V18h16V7.329z" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-orbitron text-lg text-white">E-mail</h3>
+                            <p class="text-sm text-gray-400">guirradatatec@gmail.com</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+
+        <footer class="bg-[#111] text-center py-6 text-sm text-[#777]">
+            <p>© 2025 Guirra DataTech. Todos os direitos reservados.</p>
+        </footer>
+
+        <script>
+            const canvas = document.getElementById('mathCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            function drawEquation(t) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#c6ff0044';
+                ctx.lineWidth = 1.5;
+
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = canvas.height / 2 + 120 * Math.sin((x + t) * 0.01);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = canvas.height / 2 + 80 * Math.sin((x + t) * 0.01);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = canvas.height / 2 + 60 * Math.cos((x + t) * 0.008);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = canvas.height / 2 + 30 * Math.cos((x + t) * 0.008);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                requestAnimationFrame(drawEquation.bind(null, t + 1));
+            }
+
+            drawEquation(0);
+
+            
+            const carousel = document.getElementById('carousel');
+            const slides = carousel.children.length;
+            let index = 0;
+
+            function showSlide(i) {
+                index = (i + slides) % slides; 
+                carousel.style.transform = `translateX(${-index * 100}%)`;
+            }
+
+            document.getElementById('prev').addEventListener('click', () => showSlide(index - 1));
+            document.getElementById('next').addEventListener('click', () => showSlide(index + 1));
+
+            // Troca automática a cada 5s
+            setInterval(() => showSlide(index + 1), 5000);
+        </script>
+    </body>
+
+</html>
